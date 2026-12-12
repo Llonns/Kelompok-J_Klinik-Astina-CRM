@@ -59,4 +59,60 @@ class ReservasiApiTest extends TestCase
                      'sesi_jam',
                  ]);
     }
+
+    public function test_dapat_memperbarui_status_reservasi_via_api()
+    {
+        $reservasi = Reservation::create([
+            'nama_pasien' => 'Pasien Update Test',
+            'no_wa' => '081211223344',
+            'kategori_layanan' => 'Poli Umum',
+            'tanggal_kunjungan' => '2026-12-21',
+            'sesi_jam' => 'Sore (16:00 - 20:00 WIB)',
+            'keluhan' => 'Cek kesehatan',
+            'status_verifikasi' => 'Belum Dikonfirmasi',
+            'status_kunjungan' => 'Menunggu',
+        ]);
+
+        $response = $this->putJson("/api/reservasi/{$reservasi->id}", [
+            'status_verifikasi' => 'Sudah Dikonfirmasi',
+            'status_kunjungan' => 'Terjadwal',
+        ]);
+
+        $response->assertStatus(200)
+                 ->assertJson([
+                     'success' => true,
+                     'message' => 'Data reservasi berhasil diperbarui',
+                 ]);
+
+        $this->assertDatabaseHas('reservations', [
+            'id' => $reservasi->id,
+            'status_verifikasi' => 'Sudah Dikonfirmasi',
+        ]);
+    }
+
+    public function test_dapat_menghapus_reservasi_via_api()
+    {
+        $reservasi = Reservation::create([
+            'nama_pasien' => 'Pasien Hapus Test',
+            'no_wa' => '081255667788',
+            'kategori_layanan' => 'Poli Umum',
+            'tanggal_kunjungan' => '2026-12-22',
+            'sesi_jam' => 'Pagi (08:00 - 12:00 WIB)',
+            'keluhan' => 'Tes hapus',
+            'status_verifikasi' => 'Belum Dikonfirmasi',
+            'status_kunjungan' => 'Menunggu',
+        ]);
+
+        $response = $this->deleteJson("/api/reservasi/{$reservasi->id}");
+
+        $response->assertStatus(200)
+                 ->assertJson([
+                     'success' => true,
+                     'message' => 'Data reservasi berhasil dihapus',
+                 ]);
+
+        $this->assertDatabaseMissing('reservations', [
+            'id' => $reservasi->id,
+        ]);
+    }
 }
