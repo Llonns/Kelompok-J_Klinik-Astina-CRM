@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Klinik Utama Astina - CRUD Reservasi API",
+    "description": "Pengujian siklus penuh Create, Read, Update, dan Delete data reservasi pasien melalui REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Get Semua Data Reservasi",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservasi",
+          "host": ["{{base_url}}"],
+          "path": ["api", "reservasi"]
+        }
+      }
+    },
+    {
+      "name": "2. Post Tambah Reservasi Pasien Baru",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_pasien\": \"Nadia Rahmawati\",\n  \"no_wa\": \"081234567890\",\n  \"kategori_layanan\": \"Pemeriksaan Kehamilan (ANC)\",\n  \"tanggal_kunjungan\": \"2026-12-15\",\n  \"sesi_jam\": \"Pagi (09:00 - 12:00 WIB) - Sp.OG\",\n  \"keluhan\": \"Kontrol rutin trimester kedua\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/reservasi",
+          "host": ["{{base_url}}"],
+          "path": ["api", "reservasi"]
+        }
+      }
+    },
+    {
+      "name": "3. Put Update Status Verifikasi Reservasi",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status_verifikasi\": \"Sudah Dikonfirmasi\",\n  \"status_kunjungan\": \"Terjadwal\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/reservasi/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "reservasi", "1"]
+        }
+      }
+    },
+    {
+      "name": "4. Delete Hapus Data Reservasi Uji Coba",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/reservasi/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "reservasi", "1"]
+        }
+      }
+    }
+  ]
+}
