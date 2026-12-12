@@ -12,8 +12,8 @@
                     class="w-full px-4 py-2 border border-amber-400 rounded-xl text-sm focus:outline-none">
             </form>
 
-            <button type="button" onclick="openModalTambahLayanan()"
-                class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white text-sm font-semibold hover:opacity-95 transition">
+           <button type="button" onclick="openModalTambahLayanan()"
+                class="px-4 py-2 border border-[#C58B0F] bg-white text-slate-900 font-semibold text-sm rounded-lg hover:bg-[#C58B0F] hover:text-white transition">
                 + Tambah Layanan
             </button>
         </div>

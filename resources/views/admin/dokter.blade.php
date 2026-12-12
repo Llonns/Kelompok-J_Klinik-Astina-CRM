@@ -13,7 +13,7 @@
             </form>
 
             <button type="button" onclick="openModalTambahDokter()"
-                class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white text-sm font-semibold hover:opacity-95 transition">
+                class="px-4 py-2 border border-[#C58B0F] bg-white text-slate-900 font-semibold text-sm rounded-lg hover:bg-[#C58B0F] hover:text-white transition">
                 + Tambah Dokter
             </button>
         </div>
