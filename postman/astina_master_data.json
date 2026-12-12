@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Klinik Utama Astina - Master Data API",
+    "description": "Pengujian endpoint GET untuk data dokter aktif, layanan klinik, dan template pesan WhatsApp CRM.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Daftar Dokter Aktif",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/dokter",
+          "host": ["{{base_url}}"],
+          "path": ["api", "dokter"]
+        }
+      }
+    },
+    {
+      "name": "Get Daftar Layanan Klinik",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/layanan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "layanan"]
+        }
+      }
+    },
+    {
+      "name": "Get Template Pesan WhatsApp CRM",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/templates",
+          "host": ["{{base_url}}"],
+          "path": ["api", "templates"]
+        }
+      }
+    }
+  ]
+}
