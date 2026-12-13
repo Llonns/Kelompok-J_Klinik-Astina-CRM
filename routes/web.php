@@ -22,7 +22,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Semua Route di Bawah Ini Wajib Login Admin
 Route::middleware('auth')->group(function () {
 
-    // Halaman Admin & WhatsApp CRM (URL diawali /admin/...)
+    // Halaman Admin 
     Route::prefix('admin')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
         Route::get('/verifikasi', [AdminController::class, 'verifikasi'])->name('admin.verifikasi');
@@ -41,19 +41,19 @@ Route::middleware('auth')->group(function () {
         Route::post('/crm/send-wa', [CrmController::class, 'sendWhatsapp'])->name('admin.crm.send');
     });
 
-    // CRUD Data Dokter (Anggota 1 - URL: /dokter & /dokter/{id})
+    // CRUD Data Dokter 
     Route::get('/dokter', [DoctorController::class, 'index'])->name('admin.dokter.index');
     Route::post('/dokter', [DoctorController::class, 'store'])->name('admin.dokter.store');
     Route::put('/dokter/{id}', [DoctorController::class, 'update'])->name('admin.dokter.update');
     Route::delete('/dokter/{id}', [DoctorController::class, 'destroy'])->name('admin.dokter.destroy');
 
-    // CRUD Data Layanan (Anggota 2 - URL: /layanan & /layanan/{id})
+    // CRUD Data Layanan 
     Route::get('/layanan', [ServiceController::class, 'index'])->name('admin.layanan.index');
     Route::post('/layanan', [ServiceController::class, 'store'])->name('admin.layanan.store');
     Route::put('/layanan/{id}', [ServiceController::class, 'update'])->name('admin.layanan.update');
     Route::delete('/layanan/{id}', [ServiceController::class, 'destroy'])->name('admin.layanan.destroy');
 
-    // CRUD Template Pesan WhatsApp CRM (Anggota 4)
+    // CRUD Template Pesan WhatsApp CRM 
     Route::get('/template-crm', [CrmTemplateController::class, 'index'])->name('admin.template.index');
     Route::post('/template-crm', [CrmTemplateController::class, 'store'])->name('admin.template.store');
     Route::put('/template-crm/{id}', [CrmTemplateController::class, 'update'])->name('admin.template.update');
