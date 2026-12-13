@@ -104,21 +104,23 @@
 
 <!-- Modal Tambah Template -->
 <div id="modalTambahTemplate" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-lg text-slate-900">Tambah Template Pesan CRM</h3>
-            <button type="button" onclick="closeModalTambahTemplate()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl overflow-hidden">
+        <!-- Header Emas -->
+        <div class="bg-[#C58B0F] px-6 py-4 flex justify-between items-center">
+            <h3 class="font-bold text-base text-white">Tambah Template Pesan CRM</h3>
+            <button type="button" onclick="closeModalTambahTemplate()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
         </div>
 
-        <form action="{{ route('admin.template.store') }}" method="POST" class="space-y-3.5 text-sm">
+        <form action="{{ route('admin.template.store') }}" method="POST" class="p-6 space-y-4 text-sm">
             @csrf
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Judul Template *</label>
-                <input type="text" name="judul_template" placeholder="Contoh: Pengingat Kontrol Kehamilan" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">JUDUL TEMPLATE *</label>
+                <input type="text" name="judul_template" placeholder="Contoh: Pengingat Kontrol Kehamilan" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Kategori Pesan *</label>
-                <select name="kategori" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">KATEGORI PESAN *</label>
+                <select name="kategori" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white focus:border-[#C58B0F] focus:outline-none">
                     <option value="Konfirmasi">Konfirmasi</option>
                     <option value="Pengingat H-1">Pengingat H-1</option>
                     <option value="Follow-Up H+1">Follow-Up H+1</option>
@@ -126,19 +128,20 @@
                 </select>
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Isi Pesan WhatsApp *</label>
-                <textarea name="isi_pesan" rows="5" required placeholder="Halo *{nama_pasien}*, jadwal kunjungan Anda..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2"></textarea>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">ISI PESAN WHATSAPP *</label>
+                <textarea name="isi_pesan" rows="5" required placeholder="Halo *{nama_pasien}*, jadwal kunjungan Anda..."
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none"></textarea>
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Status</label>
-                <select name="status_aktif" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">STATUS</label>
+                <select name="status_aktif" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white focus:border-[#C58B0F] focus:outline-none">
                     <option value="Aktif">Aktif</option>
                     <option value="Nonaktif">Nonaktif</option>
                 </select>
             </div>
-            <div class="flex justify-end gap-2 pt-3 border-t">
-                <button type="button" onclick="closeModalTambahTemplate()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white font-semibold">Simpan Template</button>
+            <div class="flex justify-end items-center gap-3 pt-2">
+                <button type="button" onclick="closeModalTambahTemplate()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#C58B0F] hover:bg-[#a8750c] text-white font-semibold shadow-sm transition">Simpan Template</button>
             </div>
         </form>
     </div>
@@ -146,22 +149,24 @@
 
 <!-- Modal Edit Template -->
 <div id="modalEditTemplate" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-lg text-slate-900">Edit Template Pesan CRM</h3>
-            <button type="button" onclick="closeModalEditTemplate()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl overflow-hidden">
+        <!-- Header Emas -->
+        <div class="bg-[#C58B0F] px-6 py-4 flex justify-between items-center">
+            <h3 class="font-bold text-base text-white">Edit Template Pesan CRM</h3>
+            <button type="button" onclick="closeModalEditTemplate()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
         </div>
 
-        <form id="formEditTemplate" method="POST" class="space-y-3.5 text-sm">
+        <form id="formEditTemplate" method="POST" class="p-6 space-y-4 text-sm">
             @csrf
             @method('PUT')
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Judul Template *</label>
-                <input type="text" name="judul_template" id="edit_judul_template" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">JUDUL TEMPLATE *</label>
+                <input type="text" name="judul_template" id="edit_judul_template" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Kategori Pesan *</label>
-                <select name="kategori" id="edit_kategori_template" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">KATEGORI PESAN *</label>
+                <select name="kategori" id="edit_kategori_template" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white focus:border-[#C58B0F] focus:outline-none">
                     <option value="Konfirmasi">Konfirmasi</option>
                     <option value="Pengingat H-1">Pengingat H-1</option>
                     <option value="Follow-Up H+1">Follow-Up H+1</option>
@@ -169,19 +174,20 @@
                 </select>
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Isi Pesan WhatsApp *</label>
-                <textarea name="isi_pesan" id="edit_isi_pesan" rows="5" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2"></textarea>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">ISI PESAN WHATSAPP *</label>
+                <textarea name="isi_pesan" id="edit_isi_pesan" rows="5" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none"></textarea>
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Status</label>
-                <select name="status_aktif" id="edit_status_template" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">STATUS</label>
+                <select name="status_aktif" id="edit_status_template" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white focus:border-[#C58B0F] focus:outline-none">
                     <option value="Aktif">Aktif</option>
                     <option value="Nonaktif">Nonaktif</option>
                 </select>
             </div>
-            <div class="flex justify-end gap-2 pt-3 border-t">
-                <button type="button" onclick="closeModalEditTemplate()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white font-semibold">Simpan Perubahan</button>
+            <div class="flex justify-end items-center gap-3 pt-2">
+                <button type="button" onclick="closeModalEditTemplate()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#C58B0F] hover:bg-[#a8750c] text-white font-semibold shadow-sm transition">Simpan Perubahan</button>
             </div>
         </form>
     </div>

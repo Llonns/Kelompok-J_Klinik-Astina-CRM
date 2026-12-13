@@ -82,17 +82,18 @@
 
 <!-- Modal Tambah Layanan -->
 <div id="modalTambahLayanan" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-lg text-slate-900">Tambah Layanan Baru</h3>
-            <button type="button" onclick="closeModalTambahLayanan()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-xl overflow-hidden">
+        <!-- Header Emas -->
+        <div class="bg-[#C58B0F] px-6 py-4 flex justify-between items-center">
+            <h3 class="font-bold text-base text-white">Tambah Data Layanan Baru</h3>
+            <button type="button" onclick="closeModalTambahLayanan()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
         </div>
 
-        <form action="{{ route('admin.layanan.store') }}" method="POST" class="space-y-3.5 text-sm">
+        <form action="{{ route('admin.layanan.store') }}" method="POST" class="p-6 space-y-4 text-sm">
             @csrf
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Pilih Dokter Penanggung Jawab *</label>
-                <select name="doctor_id" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">PILIH DOKTER PENANGGUNG JAWAB *</label>
+                <select name="doctor_id" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white focus:border-[#C58B0F] focus:outline-none">
                     <option value="" disabled selected>-- Pilih Dokter --</option>
                     @foreach($doctors as $doc)
                         <option value="{{ $doc->id }}">{{ $doc->nama_dokter }} ({{ $doc->spesialisasi_poli }})</option>
@@ -100,19 +101,20 @@
                 </select>
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Nama Layanan *</label>
-                <input type="text" name="nama_layanan" placeholder="Contoh: USG 4 Dimensi HD Live" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">NAMA LAYANAN *</label>
+                <input type="text" name="nama_layanan" placeholder="Contoh: USG 4 Dimensi HD Live" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Status Layanan</label>
-                <select name="status_layanan" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">STATUS LAYANAN</label>
+                <select name="status_layanan" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white focus:border-[#C58B0F] focus:outline-none">
                     <option value="Tersedia">Tersedia</option>
                     <option value="Nonaktif">Nonaktif</option>
                 </select>
             </div>
-            <div class="flex justify-end gap-2 pt-3 border-t">
-                <button type="button" onclick="closeModalTambahLayanan()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white font-semibold">Simpan Layanan</button>
+            <div class="flex justify-end items-center gap-3 pt-2">
+                <button type="button" onclick="closeModalTambahLayanan()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#C58B0F] hover:bg-[#a8750c] text-white font-semibold shadow-sm transition">Simpan Layanan</button>
             </div>
         </form>
     </div>
@@ -120,37 +122,39 @@
 
 <!-- Modal Edit Layanan -->
 <div id="modalEditLayanan" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-lg text-slate-900">Edit Data Layanan</h3>
-            <button type="button" onclick="closeModalEditLayanan()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-xl overflow-hidden">
+        <!-- Header Emas -->
+        <div class="bg-[#C58B0F] px-6 py-4 flex justify-between items-center">
+            <h3 class="font-bold text-base text-white">Edit Data Layanan</h3>
+            <button type="button" onclick="closeModalEditLayanan()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
         </div>
 
-        <form id="formEditLayanan" method="POST" class="space-y-3.5 text-sm">
+        <form id="formEditLayanan" method="POST" class="p-6 space-y-4 text-sm">
             @csrf
             @method('PUT')
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Pilih Dokter Penanggung Jawab *</label>
-                <select name="doctor_id" id="edit_doctor_id" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">PILIH DOKTER PENANGGUNG JAWAB *</label>
+                <select name="doctor_id" id="edit_doctor_id" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white focus:border-[#C58B0F] focus:outline-none">
                     @foreach($doctors as $doc)
                         <option value="{{ $doc->id }}">{{ $doc->nama_dokter }} ({{ $doc->spesialisasi_poli }})</option>
                     @endforeach
                 </select>
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Nama Layanan *</label>
-                <input type="text" name="nama_layanan" id="edit_nama_layanan" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">NAMA LAYANAN *</label>
+                <input type="text" name="nama_layanan" id="edit_nama_layanan" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Status Layanan</label>
-                <select name="status_layanan" id="edit_status_layanan" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">STATUS LAYANAN</label>
+                <select name="status_layanan" id="edit_status_layanan" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white focus:border-[#C58B0F] focus:outline-none">
                     <option value="Tersedia">Tersedia</option>
                     <option value="Nonaktif">Nonaktif</option>
                 </select>
             </div>
-            <div class="flex justify-end gap-2 pt-3 border-t">
-                <button type="button" onclick="closeModalEditLayanan()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white font-semibold">Simpan Perubahan</button>
+            <div class="flex justify-end items-center gap-3 pt-2">
+                <button type="button" onclick="closeModalEditLayanan()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#C58B0F] hover:bg-[#a8750c] text-white font-semibold shadow-sm transition">Simpan Perubahan</button>
             </div>
         </form>
     </div>

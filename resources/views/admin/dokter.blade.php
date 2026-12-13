@@ -82,36 +82,40 @@
 
 <!-- Modal Tambah Dokter -->
 <div id="modalTambahDokter" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-lg text-slate-900">Tambah Dokter Baru</h3>
-            <button type="button" onclick="closeModalTambahDokter()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-xl overflow-hidden">
+        <!-- Header Emas -->
+        <div class="bg-[#C58B0F] px-6 py-4 flex justify-between items-center">
+            <h3 class="font-bold text-base text-white">Tambah Data Dokter Baru</h3>
+            <button type="button" onclick="closeModalTambahDokter()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
         </div>
 
-        <form action="{{ route('admin.dokter.store') }}" method="POST" class="space-y-3.5 text-sm">
+        <form action="{{ route('admin.dokter.store') }}" method="POST" class="p-6 space-y-4 text-sm">
             @csrf
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Nama Dokter & Gelar</label>
-                <input type="text" name="nama_dokter" placeholder="Contoh: dr. Iwan Irawan, Sp.OG" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">NAMA DOKTER & GELAR *</label>
+                <input type="text" name="nama_dokter" placeholder="Contoh: dr. Iwan Irawan, Sp.OG" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Spesialisasi / Poli</label>
-                <input type="text" name="spesialisasi_poli" placeholder="Contoh: Poli Kandungan & Kebidanan (Sp.OG)" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">SPESIALISASI / POLI *</label>
+                <input type="text" name="spesialisasi_poli" placeholder="Contoh: Poli Kandungan & Kebidanan (Sp.OG)" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Jadwal Praktik</label>
-                <input type="text" name="jadwal_praktik" placeholder="Contoh: Senin - Sabtu (08:00 - 21:00 WIB)" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">JADWAL PRAKTIK *</label>
+                <input type="text" name="jadwal_praktik" placeholder="Contoh: Senin - Sabtu (08:00 - 21:00 WIB)" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Status</label>
-                <select name="status_aktif" class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">STATUS</label>
+                <select name="status_aktif" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
                     <option value="Aktif">Aktif</option>
                     <option value="Cuti">Cuti</option>
                 </select>
             </div>
-            <div class="flex justify-end gap-2 pt-3 border-t">
-                <button type="button" onclick="closeModalTambahDokter()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white font-semibold">Simpan Dokter</button>
+            <div class="flex justify-end items-center gap-3 pt-2">
+                <button type="button" onclick="closeModalTambahDokter()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#C58B0F] hover:bg-[#a8750c] text-white font-semibold shadow-sm transition">Simpan Dokter</button>
             </div>
         </form>
     </div>
@@ -119,37 +123,41 @@
 
 <!-- Modal Edit Dokter -->
 <div id="modalEditDokter" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-lg text-slate-900">Edit Data Dokter</h3>
-            <button type="button" onclick="closeModalEditDokter()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-xl overflow-hidden">
+        <!-- Header Emas -->
+        <div class="bg-[#C58B0F] px-6 py-4 flex justify-between items-center">
+            <h3 class="font-bold text-base text-white">Edit Data Dokter</h3>
+            <button type="button" onclick="closeModalEditDokter()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
         </div>
 
-        <form id="formEditDokter" method="POST" class="space-y-3.5 text-sm">
+        <form id="formEditDokter" method="POST" class="p-6 space-y-4 text-sm">
             @csrf
             @method('PUT')
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Nama Dokter & Gelar</label>
-                <input type="text" name="nama_dokter" id="edit_nama_dokter" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">NAMA DOKTER & GELAR *</label>
+                <input type="text" name="nama_dokter" id="edit_nama_dokter" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Spesialisasi / Poli</label>
-                <input type="text" name="spesialisasi_poli" id="edit_spesialisasi_poli" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">SPESIALISASI / POLI *</label>
+                <input type="text" name="spesialisasi_poli" id="edit_spesialisasi_poli" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Jadwal Praktik</label>
-                <input type="text" name="jadwal_praktik" id="edit_jadwal_praktik" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">JADWAL PRAKTIK *</label>
+                <input type="text" name="jadwal_praktik" id="edit_jadwal_praktik" required
+                    class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">Status</label>
-                <select name="status_aktif" id="edit_status_aktif" class="w-full border border-slate-300 rounded-xl px-3.5 py-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">STATUS</label>
+                <select name="status_aktif" id="edit_status_aktif" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#C58B0F] focus:outline-none">
                     <option value="Aktif">Aktif</option>
                     <option value="Cuti">Cuti</option>
                 </select>
             </div>
-            <div class="flex justify-end gap-2 pt-3 border-t">
-                <button type="button" onclick="closeModalEditDokter()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white font-semibold">Simpan Perubahan</button>
+            <div class="flex justify-end items-center gap-3 pt-2">
+                <button type="button" onclick="closeModalEditDokter()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#C58B0F] hover:bg-[#a8750c] text-white font-semibold shadow-sm transition">Simpan Perubahan</button>
             </div>
         </form>
     </div>
@@ -164,7 +172,7 @@
         const m = document.getElementById('modalTambahDokter');
         m.classList.add('hidden'); m.classList.remove('flex');
     }
-function openModalEditDokter(btn) {
+    function openModalEditDokter(btn) {
         const id = btn.getAttribute('data-id');
         document.getElementById('formEditDokter').action = `/dokter/${id}`;
         document.getElementById('edit_nama_dokter').value = btn.getAttribute('data-nama');
