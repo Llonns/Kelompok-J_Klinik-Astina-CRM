@@ -131,29 +131,29 @@
 
 <!-- Modal Edit Pasien -->
 <div id="modalEditPasien" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
-        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-lg text-slate-900">Edit Jadwal & Data Pasien</h3>
-            <button type="button" onclick="closeModalEditPasien()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl overflow-hidden">
+        <div class="bg-[#C58B0F] px-6 py-4 flex justify-between items-center">
+            <h3 class="font-bold text-base text-white">Edit Jadwal & Data Pasien</h3>
+            <button type="button" onclick="closeModalEditPasien()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
         </div>
 
-        <form id="formEditPasien" method="POST" class="space-y-3.5 text-sm">
+        <form id="formEditPasien" method="POST" class="p-6 space-y-3.5 text-sm">
             @csrf
             @method('PUT')
 
             <div>
                 <label class="block font-semibold text-slate-700 mb-1">Nama Pasien</label>
-                <input type="text" name="nama_pasien" id="edit_nama_pasien" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1A2E3B]">
+                <input type="text" name="nama_pasien" id="edit_nama_pasien" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C58B0F]">
             </div>
 
             <div>
                 <label class="block font-semibold text-slate-700 mb-1">No. WhatsApp</label>
-                <input type="text" name="no_wa" id="edit_no_wa" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1A2E3B]">
+                <input type="text" name="no_wa" id="edit_no_wa" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C58B0F]">
             </div>
 
             <div>
                 <label class="block font-semibold text-slate-700 mb-1">Jenis Layanan</label>
-                <select name="kategori_layanan" id="edit_kategori_layanan" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1A2E3B]">
+                <select name="kategori_layanan" id="edit_kategori_layanan" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C58B0F]">
                     <option value="Pemeriksaan Kehamilan (ANC)">Pemeriksaan Kehamilan (ANC)</option>
                     <option value="USG 2 Dimensi">USG 2 Dimensi</option>
                     <option value="USG 4 Dimensi HD Live">USG 4 Dimensi HD Live</option>
@@ -172,12 +172,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Tanggal Kunjungan</label>
-                    <input type="date" name="tanggal_kunjungan" id="edit_tanggal_kunjungan" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1A2E3B]">
+                    <input type="date" name="tanggal_kunjungan" id="edit_tanggal_kunjungan" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C58B0F]">
                 </div>
 
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Sesi Jam</label>
-                    <select name="sesi_jam" id="edit_sesi_jam" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1A2E3B]">
+                    <select name="sesi_jam" id="edit_sesi_jam" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C58B0F]">
                         <option value="Pagi (08:00 - 11:00 WIB)">Pagi (08:00 - 11:00 WIB)</option>
                         <option value="Siang (14:00 - 16:00 WIB)">Siang (14:00 - 16:00 WIB)</option>
                         <option value="Malam (19:00 - 21:00 WIB)">Malam (19:00 - 21:00 WIB)</option>
@@ -187,12 +187,12 @@
 
             <div>
                 <label class="block font-semibold text-slate-700 mb-1">Keluhan / Catatan (Opsional)</label>
-                <textarea name="keluhan" id="edit_keluhan" rows="2" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1A2E3B]"></textarea>
+                <textarea name="keluhan" id="edit_keluhan" rows="2" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C58B0F]"></textarea>
             </div>
 
-            <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
-                <button type="button" onclick="closeModalEditPasien()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50">Batal</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-[#1A2E3B] text-white font-semibold hover:opacity-95">Simpan Perubahan</button>
+            <div class="flex justify-end items-center gap-3 pt-2">
+                <button type="button" onclick="closeModalEditPasien()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#C58B0F] hover:bg-[#a8750c] text-white font-semibold shadow-sm transition">Simpan Perubahan</button>
             </div>
         </form>
     </div>
