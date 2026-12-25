@@ -71,7 +71,7 @@
                             <div class="text-xs text-slate-400">{{ $pasien->sesi_jam }}</div>
                         </td>
                         <td class="py-4 px-4">
-                            <span id="status-badge-{{ $pasien->id }}" class="px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap {{ in_array($pasien->status_crm, ['Sudah Dihubungi', 'Dikonfirmasi Hadir']) ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700' }}">
+                            <span id="status-badge-{{ $pasien->id }}" class="px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap {{ in_array($pasien->status_crm, ['Sudah Dihubungi', 'Dikonfirmasi Hadir']) ? 'bg-emerald-50 text-emerald-700 border border-emerald-400' : 'text-slate-700' }}">
                                 {{ $pasien->status_crm }}
                             </span>
                         </td>
